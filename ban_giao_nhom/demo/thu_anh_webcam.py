@@ -15,6 +15,7 @@ gương, không vẽ gì lên). Mỗi lần chụp ghi một dòng vào data/raw
 - Phiên hiệu chỉnh và test lưu cả khi detector không thấy mặt: đó là lỗi thật của hệ thống
   và phải nằm trong kết quả. Cửa sổ sẽ báo để người chụp biết.
 - Người lạ (vai trò unknown) không được có ảnh trong s1_dang_ky.
+- Mỗi người dùng một mã riêng. Thêm ảnh đăng ký cho cùng người đã có cần `--them-anh`.
 - Nhớ điền data/raw/webcam/nguoi_tham_gia.csv và xin đồng ý trước khi chụp.
 """
 from pathlib import Path
@@ -43,10 +44,19 @@ def main():
     ap.add_argument('--dieu-kien', required=True, choices=CONDITIONS)
     ap.add_argument('--camera', type=int, default=0)
     ap.add_argument('--thu-muc', default=str(ROOT / 'data/raw/webcam'))
+    ap.add_argument('--them-anh', action='store_true',
+                    help='xác nhận thêm ảnh đăng ký cho đúng cùng người đã có trong mã này')
     args = ap.parse_args()
 
     base = Path(args.thu_muc)
     target = base / args.phien / args.ma_nguoi
+    if args.phien == 's1_dang_ky' and target.is_dir() and not args.them_anh:
+        registered = [p for p in target.iterdir()
+                      if p.is_file() and p.suffix.lower() in ('.jpg', '.jpeg', '.png', '.bmp', '.webp')]
+        if registered:
+            ap.error(f'Mã {args.ma_nguoi} đã có {len(registered)} ảnh đăng ký. '
+                     'Người khác phải dùng mã mới (ví dụ W02, W03). '
+                     'Chỉ thêm --them-anh nếu đang chụp thêm cho đúng cùng người đã đăng ký.')
     target.mkdir(parents=True, exist_ok=True)
     existing = [int(p.stem.rsplit('_', 1)[1]) for p in target.glob(f'{args.dieu_kien}_*.jpg') if p.stem.rsplit('_', 1)[1].isdigit()]
     count = max(existing, default=0)

@@ -1,0 +1,10 @@
+# Cài PyTorch CPU theo README trước. Dùng Python 3.11 và đường dẫn venv ngắn.
+numpy==1.26.4
+Pillow==10.2.0
+torch==2.2.2
+torchvision==0.17.2
+facenet-pytorch==2.6.0
+opencv-python-headless==4.10.0.84
+fastapi==0.162.0
+uvicorn==0.54.0
+python-multipart==0.0.33

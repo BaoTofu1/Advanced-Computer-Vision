@@ -26,7 +26,11 @@ python ban_giao_nhom/demo/thu_anh_webcam.py --phien s3_test       --ma-nguoi U06
 
 Space để chụp, `q` để kết thúc. Ảnh lưu vào `data/raw/webcam/<phiên>/<mã người>/<điều kiện>_<số>.jpg`, mỗi lần chụp ghi một dòng vào `data/raw/webcam/nhat_ky_thu_anh.csv`. Phiên đăng ký chỉ lưu khi thấy đúng một mặt; phiên 2 và 3 lưu cả ảnh detector không thấy mặt, vì đó là lỗi thật cần đo.
 
-Điều kiện: `ro`, `khau_trang`, `kinh`, `tay_che`, `nghieng`, `toi`. Người đăng ký dùng mã `W01, W02…`; người lạ dùng `U01, U02…` và **không** chụp phiên đăng ký. Người lạ của phiên 2 và phiên 3 phải là hai nhóm khác nhau. Tự điền `data/raw/webcam/nguoi_tham_gia.csv`:
+Điều kiện: `ro`, `khau_trang`, `kinh`, `tay_che`, `nghieng`, `toi`. Người đăng ký dùng mã `W01, W02…`; người lạ dùng `U01, U02…` và **không** chụp phiên đăng ký. Người lạ của phiên 2 và phiên 3 phải là hai nhóm khác nhau.
+
+**Mỗi mã chỉ thuộc về một người.** Khi mã đã có ảnh đăng ký, công cụ sẽ dừng trước khi mở camera. Người mới dùng mã mới. Khi chụp thêm cho cùng người, thêm `--them-anh` để lưu nối tiếp ảnh hiện có. Sau khi cập nhật gallery, bấm `r` trong cửa sổ demo hoặc khởi động lại demo để nạp ảnh. Demo hiển thị ảnh đăng ký theo mã nhận diện được.
+
+Tự điền `data/raw/webcam/nguoi_tham_gia.csv`:
 
 ```text
 ma_nguoi,vai_tro,phien_tham_gia,dong_y,ngay_xoa_du_kien

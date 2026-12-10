@@ -2,6 +2,12 @@
 
 Ứng dụng webcam nhận diện người đã đăng ký khi đeo khẩu trang, kính râm hoặc bị che một phần mặt; trả về **Unknown** khi không đủ bằng chứng. Nhánh chính: MTCNN + InceptionResnetV1 (facenet-pytorch). So sánh **B0** (pretrained), **B1** (fine-tune trên dữ liệu nền) và **B2** (fine-tune trên dữ liệu nền có thêm che nhân tạo).
 
+## Web demo mới (23/11/2026)
+
+Bản web tích hợp nằm trong [`web_demo/`](web_demo/README.md): upload ảnh và webcam trình duyệt, chọn B0/B1/B2 nhánh LFW, đăng ký người mới, quản lý gallery và ảnh tham chiếu theo đúng mã người. Lần chạy đầu sao chép gallery webcam vào vùng dữ liệu riêng của web.
+
+Chạy `.\start_web.ps1` từ thư mục này rồi mở **http://127.0.0.1:8001**. Môi trường hiện dùng `C:\Users\ASUS\cv-demo-venv`; cách cài trên máy khác, lệnh trực tiếp khi PowerShell chặn script và giới hạn kiểm chứng nằm trong [hướng dẫn web](web_demo/README.md).
+
 ## Tiến độ (cập nhật 20/11/2026)
 
 **Kết quả chính (20/11/2026): chuỗi cải tiến B0 → B3** dựa trên bài báo Anwar & Raychowdhury 2020 (MaskTheFace/MFR2), xem [README_CAI_TIEN](ban_giao_nhom/cai_tien_B0_B3/README_CAI_TIEN.md). Trên khẩu trang thật (ROF), tỷ lệ nhận đúng người quen tăng qua từng bước: **B0 27,0% → B1 39,3% → B2 53,9% → B3 83,1%**; trên MFR2 độ chính xác 75,6% → 78,0% → 78,9% → **97,6%**. App demo mặc định dùng B3 và đổi được B0–B3 bằng phím 1–4.
