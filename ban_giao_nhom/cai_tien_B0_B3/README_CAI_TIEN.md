@@ -38,6 +38,19 @@ Hiệu từng bước trên ROF khẩu trang (DIR, CI 95% bootstrap theo ngườ
 - **B3 hơn B0 ở mọi điều kiện, với FPIR thấp nhất.** Phần lớn sức mạnh của B3 đến từ ArcFace, vốn được train trên dữ liệu lớn hơn nhiều so với dữ liệu nhóm có.
 - **Bài báo [1] train lại FaceNet từ đầu trên khoảng 700.000 ảnh** và báo TPR tăng khoảng 38%. Nhóm chỉ fine-tune trên vài nghìn ảnh, nên mức tăng của B1 nhỏ hơn nhưng cùng chiều.
 
+## Thử nghiệm bỏ bớt thành phần của B3 (notebook 04, 10/12/2026)
+
+| ROF, DIR | mọi query | khẩu trang | kính râm | FPIR |
+|---|---:|---:|---:|---:|
+| ArcFace một mình (template rõ) | 92,0% | 68,5% | 86,5% | 0,8% |
+| ArcFace + template che của B2 (w = 0) | 94,7% | 83,1% | 91,8% | 3,8% |
+| B3 với FaceNet gốc thay B1 | 94,2% | 83,1% | 89,9% | 1,9% |
+| **B3** | 94,2% | 83,1% | 89,9% | 2,6% |
+
+- B3 hơn ArcFace một mình +14,6 điểm trên khẩu trang [CI +7,0; +22,4]. Phần chênh này đến từ template che của B2: thêm template che cho ArcFace cũng cho mức tăng như vậy.
+- Trong B3, FaceNet chủ yếu làm giảm nhận nhầm người lạ (FPIR 2,6% so với 3,8%) và tăng nhẹ MFR2 AUC (0,998 so với 0,994). B1 không còn tác dụng khi đã ghép ArcFace.
+- Trên dev, mọi w ≤ 0,3 gần như bằng nhau; trên ROF, w trong khoảng 0–0,3 cho kết quả tương đương.
+
 ## Notebook
 
 | Notebook | Nội dung |
@@ -45,6 +58,7 @@ Hiệu từng bước trên ROF khẩu trang (DIR, CI 95% bootstrap theo ngườ
 | `01_Du_lieu_LFW_va_che_gia.ipynb` | Kiểm kê LFW, loại 62 người trùng ROF/MFR2, tìm mặt, chia train/dev theo người, khẩu trang và kính giả |
 | `02_Train_B1_LFW_khau_trang.ipynb` | Fine-tune B1 (mở `repeat_3`, `block8`, lớp chiếu; BatchNorm giữ nguyên thống kê), chọn epoch trên dev |
 | `03_Danh_gia_B0_B3.ipynb` | Chọn ngưỡng/w trên dev, khóa, chấm ROF và MFR2, CI ghép cặp, hình cho slide |
+| `04_Thu_nghiem_ArcFace_mot_minh.ipynb` | Thử nghiệm bỏ bớt (10/12): ArcFace một mình, ArcFace + template che, B3 với FaceNet gốc, quét w mịn. Không đổi cấu hình khóa |
 
 Code dùng chung (tìm mặt, khẩu trang/kính giả, ArcFace, `LadderRecognizer` cho app demo) ở `cai_tien.py`.
 

@@ -1,5 +1,9 @@
 # Bước 8 — Demo webcam, thu ảnh và đo tốc độ
 
+> **Kiểm phiên bản:** bản hiện tại dùng chuỗi **B0 → B3**, phím `1`–`4`, mặc định B3 (từ 20/11/2026). Nếu app chỉ có phím `1`–`3` (B0/B1/B2) thì đó là bản cũ 16/11 (ZIP bước 8, hoặc commit `9cfeb64`), trong đó B1/B2 là model DigiFace kém trên mặt thật. Lấy bản mới: `git pull` trên branch `Web-Demo` hoặc `main`.
+>
+> 10/12/2026: sửa `thu_anh_webcam.py`. Trước đây ảnh không được lưu khi thư mục dự án có dấu (ví dụ "Đồ Án"), vì `cv2.imwrite` thất bại mà không báo lỗi. Khi chạy trên Windows, đặt `$env:PYTHONUTF8 = "1"` trước để script in được tiếng Việt.
+
 Cập nhật 16/11/2026. Thư mục này có ba file, dùng chung một pipeline (MTCNN tìm mặt → cắt 160×160 → InceptionResnetV1 → so cosine với gallery):
 
 | File | Việc |
