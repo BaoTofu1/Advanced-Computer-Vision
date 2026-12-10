@@ -88,9 +88,15 @@ def main():
                 if args.phien == 's1_dang_ky' and status != 'single_face':
                     message = 'Chưa lưu: ảnh đăng ký phải thấy đúng một mặt'
                     continue
+                path = target / f'{args.dieu_kien}_{count + 1}.jpg'
+                # cv2.imwrite không ghi được vào đường dẫn có dấu trên Windows (trả về False, không báo lỗi):
+                # mã hóa JPEG trong bộ nhớ rồi để Python ghi file.
+                ok, buf = cv2.imencode('.jpg', frame, [cv2.IMWRITE_JPEG_QUALITY, 95])
+                if not ok:
+                    message = 'Lỗi: không mã hóa được ảnh, chưa lưu'
+                    continue
+                path.write_bytes(buf.tobytes())
                 count += 1
-                path = target / f'{args.dieu_kien}_{count}.jpg'
-                cv2.imwrite(str(path), frame, [cv2.IMWRITE_JPEG_QUALITY, 95])
                 writer.writerow([datetime.now().isoformat(timespec='seconds'), args.phien, args.ma_nguoi, args.dieu_kien,
                                  path.relative_to(base).as_posix(), frame.shape[1], frame.shape[0], status])
                 handle.flush()
